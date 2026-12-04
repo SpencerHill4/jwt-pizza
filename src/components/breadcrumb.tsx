@@ -8,13 +8,15 @@ interface Props {
 
 export default function Breadcrumb(props: Props) {
   let currentPath = '';
-  const paths = props.location.split('/').map((path) => {
-    currentPath += '/' + path;
+  const paths = props.location.split('/').filter(Boolean).map((path) => {
+    currentPath += `/${path}`;
+    const target = new URL(currentPath, window.location.origin);
+    const to = target.origin === window.location.origin ? target.pathname : '/';
     return (
       <li key={path} className="inline-flex items-center text-sm font-semibold text-gray-800 truncate" aria-current="page">
         <GreaterThanIcon />
 
-        <NavLink className="flex items-center text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus:text-blue-600" to={currentPath}>
+        <NavLink className="flex items-center text-sm text-gray-600 hover:text-blue-600 focus:outline-none focus:text-blue-600" to={to}>
           {path}
         </NavLink>
       </li>

@@ -157,7 +157,7 @@ export default function App() {
   return (
     <div className="bg-gray-800">
       <Header user={user} navItems={navItems} />
-      <Breadcrumb location={location.pathname.replace("/", "")} />
+      <Breadcrumb location={location.pathname} />
 
       <main className="size-full">
         <Routes>

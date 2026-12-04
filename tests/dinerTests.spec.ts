@@ -239,6 +239,22 @@ test("about page", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("breadcrumb links remain on the app origin for repeated slashes", async ({
+  page,
+}) => {
+  await basicInit(page);
+  await page.goto("http://localhost:5173////attacker.example/path");
+
+  const appOrigin = new URL(page.url()).origin;
+  const breadcrumbHrefs = await page.locator("ol a").evaluateAll((anchors) =>
+    anchors.map((anchor) => (anchor as HTMLAnchorElement).href),
+  );
+
+  expect(
+    breadcrumbHrefs.every((href) => new URL(href).origin === appOrigin),
+  ).toBe(true);
+});
+
 test("history page", async ({ page }) => {
   await basicInit(page);
 
